@@ -19,6 +19,9 @@ export default function useProducts() {
         setProducts(data.products || []);
       } catch (err) {
         setError(err.message);
+        import("../data/fallbackProducts").then(module => {
+            setProducts(module.fallbackProducts);
+        });
       } finally {
         setLoading(false);
       }
