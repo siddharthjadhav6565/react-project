@@ -12,6 +12,7 @@ export default function ProductItem({ product }) {
         src={product.thumbnail}
         width="100%"
         height="150"
+        loading="lazy"
         style={{ objectFit: "cover" }}
       />
       <h3>{product.title}</h3>

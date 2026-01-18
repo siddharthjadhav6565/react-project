@@ -1,32 +1,64 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import ReactDOM from "react-dom/client";
-import App from "./App.jsx";
-import "./index.css";
-
 import { Provider } from "react-redux";
 import store from "./store/store";
-
 import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router-dom";
 
-import Home from "./pages/Home/Home.jsx";
-import ProductDetail from "./components/ProductDetail/ProductDetail.jsx";
-import Cart from "./components/Cart/Cart.jsx";
-import Checkout from "./pages/Checkout/Checkout.jsx";
-import NotFound from "./components/NotFound/NotFound.jsx";
+import App from "./App";
+import "./index.css";
+
+// Lazy imports
+const Home = lazy(() => import("./pages/Home/Home"));
+const ProductDetail = lazy(() => import("./components/ProductDetail/ProductDetail"));
+const Cart = lazy(() => import("./components/Cart/Cart"));
+const Checkout = lazy(() => import("./pages/Checkout/Checkout"));
+const NotFound = lazy(() => import("./components/NotFound/NotFound"));
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
-    errorElement: <NotFound />,
+    errorElement: (
+      <Suspense fallback={<p>Loading...</p>}>
+        <NotFound />
+      </Suspense>
+    ),
     children: [
-      { index: true, element: <Home /> },
-      { path: "product/:id", element: <ProductDetail /> },
-      { path: "cart", element: <Cart /> },
-      { path: "checkout", element: <Checkout /> },
+      {
+        index: true,
+        element: (
+          <Suspense fallback={<p>Loading...</p>}>
+            <Home />
+          </Suspense>
+        ),
+      },
+      {
+        path: "product/:id",
+        element: (
+          <Suspense fallback={<p>Loading...</p>}>
+            <ProductDetail />
+          </Suspense>
+        ),
+      },
+      {
+        path: "cart",
+        element: (
+          <Suspense fallback={<p>Loading...</p>}>
+            <Cart />
+          </Suspense>
+        ),
+      },
+      {
+        path: "checkout",
+        element: (
+          <Suspense fallback={<p>Loading...</p>}>
+            <Checkout />
+          </Suspense>
+        ),
+      },
     ],
   },
 ]);

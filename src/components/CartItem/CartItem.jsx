@@ -23,6 +23,7 @@ export default function CartItem({ item }) {
           src={item.thumbnail}
           width="80"
           height="80"
+          loading="lazy"
           style={{ objectFit: "cover" }}
         />
         <div>

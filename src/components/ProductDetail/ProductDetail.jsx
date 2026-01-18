@@ -41,6 +41,7 @@ export default function ProductDetail() {
         src={product.thumbnail}
         width="300"
         height="300"
+        loading="lazy"
         style={{ objectFit: "cover" }}
       />
       <p>{product.description}</p>
