@@ -52,10 +52,11 @@ export default function Checkout() {
       <h3>Your Details</h3>
       <div style={{ display: "flex", flexDirection: "column", maxWidth: 300, gap: 10 }}>
         <input
-          name="name"
-          placeholder="Full Name"
-          value={formData.name}
-          onChange={handleChange}
+        name="name"
+        placeholder="Full Name"
+        value={formData.name}
+        onChange={handleChange}
+        style={{ padding: 8, border: "1px solid #ccc", borderRadius: 4 }}
         />
         <input
           name="address"

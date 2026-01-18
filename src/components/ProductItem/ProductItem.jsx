@@ -7,7 +7,15 @@ export default function ProductItem({ product }) {
   const dispatch = useDispatch();
 
   return (
-    <div style={{ border: "1px solid #ccc", padding: 10 }}>
+    <div
+        style={{
+            background: "white",
+            padding: 15,
+            borderRadius: 6,
+            border: "1px solid #ddd",
+            boxShadow: "0 1px 3px rgba(0,0,0,0.1)"
+        }}
+        >
       <img
         src={product.thumbnail}
         width="100%"

@@ -10,14 +10,16 @@ export default function CartItem({ item }) {
 
   return (
     <div
-      style={{
-        border: "1px solid #ccc",
-        padding: 10,
-        marginBottom: 10,
-        display: "flex",
-        justifyContent: "space-between",
-      }}
-    >
+        style={{
+            border: "1px solid #ddd",
+            padding: 15,
+            marginBottom: 15,
+            borderRadius: 6,
+            background: "white",
+            display: "flex",
+            justifyContent: "space-between",
+        }}
+        >
       <div style={{ display: "flex", gap: 20 }}>
         <img
           src={item.thumbnail}
